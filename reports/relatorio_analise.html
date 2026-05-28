@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório Análise IRPF 2022</title>
+<style>
+  :root {
+    --verde: #27ae60; --vermelho: #e74c3c; --azul: #2980b9;
+    --cinza: #ecf0f1; --escuro: #2c3e50;
+  }
+  body { font-family: Arial, sans-serif; margin: 0; background: #f5f5f5; color: #333; }
+  header { background: var(--escuro); color: white; padding: 20px 40px; }
+  header h1 { margin: 0; font-size: 1.6em; }
+  header p { margin: 4px 0 0; opacity: .7; font-size: .9em; }
+  .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 30px; }
+  .card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,.08); text-align: center; }
+  .card .valor { font-size: 2em; font-weight: bold; }
+  .card .label { font-size: .85em; color: #777; margin-top: 4px; }
+  .ok { color: var(--verde); } .erro { color: var(--vermelho); } .info { color: var(--azul); }
+  section { background: white; border-radius: 8px; padding: 24px; margin-bottom: 24px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  h2 { margin-top: 0; border-bottom: 2px solid var(--cinza); padding-bottom: 10px; color: var(--escuro); }
+  table { width: 100%; border-collapse: collapse; font-size: .88em; }
+  th { background: var(--escuro); color: white; padding: 10px; text-align: left; }
+  td { padding: 9px 10px; border-bottom: 1px solid #eee; }
+  tr:hover td { background: #fafafa; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: .75em; font-weight: bold; }
+  .badge-ok { background: #d5f5e3; color: var(--verde); }
+  .badge-err { background: #fadbd8; color: var(--vermelho); }
+  .badge-warn { background: #fdebd0; color: #e67e22; }
+  .anomalia-lista { list-style: none; padding: 0; }
+  .anomalia-lista li { padding: 8px 12px; margin: 4px 0; background: #fadbd8; border-left: 4px solid var(--vermelho); border-radius: 4px; font-size: .87em; }
+  .faixa-item { padding: 10px 14px; margin: 6px 0; background: #d6eaf8; border-left: 4px solid var(--azul); border-radius: 4px; }
+  footer { text-align: center; padding: 20px; color: #999; font-size: .82em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🇧🇷 Análise de Alíquotas Efetivas — Simulador IRPF 2022</h1>
+  <p>Receita Federal do Brasil · Gerado em 28/05/2026 23:35:56</p>
+</header>
+<div class="container">
+
+  <!-- Cards de resumo -->
+  <div class="cards">
+    <div class="card">
+      <div class="valor info">14</div>
+      <div class="label">Pontos Simulados</div>
+    </div>
+    <div class="card">
+      <div class="valor ok">14</div>
+      <div class="label">Resultados Válidos</div>
+    </div>
+    <div class="card">
+      <div class="valor ok">100.0%</div>
+      <div class="label">Consistência Geral</div>
+    </div>
+    <div class="card">
+      <div class="valor ok">✅ SIM</div>
+      <div class="label">Progressividade</div>
+    </div>
+    <div class="card">
+      <div class="valor info">4</div>
+      <div class="label">Mudanças de Faixa</div>
+    </div>
+    <div class="card">
+      <div class="valor ok">0</div>
+      <div class="label">Anomalias</div>
+    </div>
+  </div>
+
+  <!-- Mudanças de faixa -->
+  <section>
+    <h2>📊 Mudanças de Faixa Detectadas</h2>
+    <div class="faixa-item"><strong>R$ 22,847.77</strong> — Faixa 1 → Faixa 2</div>
+<div class="faixa-item"><strong>R$ 33,919.81</strong> — Faixa 2 → Faixa 3</div>
+<div class="faixa-item"><strong>R$ 45,012.61</strong> — Faixa 3 → Faixa 4</div>
+<div class="faixa-item"><strong>R$ 55,976.17</strong> — Faixa 4 → Faixa 5</div>
+  </section>
+
+  <!-- Anomalias -->
+  <section>
+    <h2>⚠️ Anomalias Identificadas</h2>
+    <p class="ok">✅ Nenhuma anomalia detectada.</p>
+  </section>
+
+  <!-- Tabela de resultados -->
+  <section>
+    <h2>📋 Resultados Detalhados</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Renda Anual (R$)</th>
+          <th>Faixa Esperada</th>
+          <th>Imposto Esperado (R$)</th>
+          <th>Imposto Obtido (R$)</th>
+          <th>Alíq. Efet. Esperada (%)</th>
+          <th>Alíq. Efet. Obtida (%)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>R$ 0.00</td><td>1</td><td>R$ 0.00</td><td>R$ 0.00</td><td>0.00%</td><td>0.00%</td><td><span class="badge badge-ok">✓ OK</span></td></tr>
+<tr><td>R$ 100.00</td><td>1</td><td>R$ 0.00</td><td>R$ 0.00</td><td>0.00%</td><td>0.00%</td><td><span class="badge badge-ok">✓ OK</span></td></tr>
+<tr><td>R$ 1,000.00</td><td>1</td><td>R$ 0.00</td><td>R$ 0.00</td><td>0.00%</td><td>0.00%</td><td><span class="badge badge-ok">✓ OK</span></td></tr>
+<tr><td>R$ 22,847.76</td><td>1</td><td>R$ 0.00</td><td>R$ 0.00</td><td>0.00%</td><td>0.00%</td><td><span class="badge badge-ok">✓ OK</span></td></tr>
+<tr><td>R$ 22,847.77</td><td>2</td><td>R$ 0.00</td><td>R$ 0.00</td><td>0.00%</td><td>0.00%</td><td><span class="badge badge-ok">✓ OK</span></td></tr>
+<tr><td>R$ 33,919.80</td><td>2</td><td>R$ 830.38</td><td>R$ 830.38</td><td>2.45%</td><td>2.45%</td><td><span class="badge badge-ok">✓ OK</span></td></tr>
+<tr><td>R$ 33,919.81</td><td>3</td><td>R$ 830.37</td><td>R$ 830.37</td><td>2.45%</td><td>2.45%</td><td><span class="badge badge-ok">✓ OK</span></td></tr>
+<tr><td>R$ 45,012.60</td><td>3</td><td>R$ 2,494.29</td><td>R$ 2494.29</td><td>5.54%</td><td>5.54%</td><td><span class="badge badge-ok">✓ OK</span></td></tr>
+<tr><td>R$ 45,012.61</td><td>4</td><td>R$ 2,494.28</td><td>R$ 2494.28</td><td>5.54%</td><td>5.54%</td><td><span class="badge badge-ok">✓ OK</span></td></tr>
+<tr><td>R$ 55,976.16</td><td>4</td><td>R$ 4,961.08</td><td>R$ 4961.08</td><td>8.86%</td><td>8.86%</td><td><span class="badge badge-ok">✓ OK</span></td></tr>
+<tr><td>R$ 55,976.17</td><td>5</td><td>R$ 4,961.13</td><td>R$ 4961.13</td><td>8.86%</td><td>8.86%</td><td><span class="badge badge-ok">✓ OK</span></td></tr>
+<tr><td>R$ 100,000.00</td><td>5</td><td>R$ 17,067.68</td><td>R$ 17067.68</td><td>17.07%</td><td>17.07%</td><td><span class="badge badge-ok">✓ OK</span></td></tr>
+<tr><td>R$ 200,000.00</td><td>5</td><td>R$ 44,567.68</td><td>R$ 44567.68</td><td>22.28%</td><td>22.28%</td><td><span class="badge badge-ok">✓ OK</span></td></tr>
+<tr><td>R$ 500,000.00</td><td>5</td><td>R$ 127,067.68</td><td>R$ 127067.68</td><td>25.41%</td><td>25.41%</td><td><span class="badge badge-ok">✓ OK</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Tabela IRPF 2022 de referência -->
+  <section>
+    <h2>📖 Tabela Progressiva IRPF 2022 (Referência)</h2>
+    <table>
+      <thead>
+        <tr><th>Faixa</th><th>Renda Mensal (R$)</th><th>Alíquota</th><th>Dedução Mensal (R$)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Até R$ 1.903,98</td><td>—  Isento</td><td>—</td></tr>
+        <tr><td>2</td><td>R$ 1.903,99 a R$ 2.826,65</td><td>7,5%</td><td>R$ 142,80</td></tr>
+        <tr><td>3</td><td>R$ 2.826,66 a R$ 3.751,05</td><td>15%</td><td>R$ 354,80</td></tr>
+        <tr><td>4</td><td>R$ 3.751,06 a R$ 4.664,68</td><td>22,5%</td><td>R$ 636,13</td></tr>
+        <tr><td>5</td><td>Acima de R$ 4.664,68</td><td>27,5%</td><td>R$ 869,36</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+<footer>Projeto de Automação IRPF 2022 — Selenium WebDriver + Análise Automatizada</footer>
+</body>
+</html>

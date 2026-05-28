@@ -1,0 +1,172 @@
+{
+  "gerado_em": "2026-05-28T23:35:56.934718",
+  "total_pontos": 14,
+  "pontos_validos": 14,
+  "consistencia_geral_pct": 100.0,
+  "progressividade_ok": true,
+  "mudancas_faixa": [
+    {
+      "valor_anual": 22847.77,
+      "faixa_anterior": 1,
+      "faixa_nova": 2
+    },
+    {
+      "valor_anual": 33919.81,
+      "faixa_anterior": 2,
+      "faixa_nova": 3
+    },
+    {
+      "valor_anual": 45012.61,
+      "faixa_anterior": 3,
+      "faixa_nova": 4
+    },
+    {
+      "valor_anual": 55976.17,
+      "faixa_anterior": 4,
+      "faixa_nova": 5
+    }
+  ],
+  "anomalias": [],
+  "detalhes": [
+    {
+      "valor_anual": 0.0,
+      "imposto_obtido": 0.0,
+      "imposto_esperado": 0.0,
+      "aliquota_obtida": 0.0,
+      "aliquota_esperada": 0.0,
+      "faixa_esperada": 1,
+      "anomalias": [],
+      "sucesso": true
+    },
+    {
+      "valor_anual": 100.0,
+      "imposto_obtido": 0.0,
+      "imposto_esperado": 0.0,
+      "aliquota_obtida": 0.0,
+      "aliquota_esperada": 0.0,
+      "faixa_esperada": 1,
+      "anomalias": [],
+      "sucesso": true
+    },
+    {
+      "valor_anual": 1000.0,
+      "imposto_obtido": 0.0,
+      "imposto_esperado": 0.0,
+      "aliquota_obtida": 0.0,
+      "aliquota_esperada": 0.0,
+      "faixa_esperada": 1,
+      "anomalias": [],
+      "sucesso": true
+    },
+    {
+      "valor_anual": 22847.76,
+      "imposto_obtido": 0.0,
+      "imposto_esperado": 0.0,
+      "aliquota_obtida": 0.0,
+      "aliquota_esperada": 0.0,
+      "faixa_esperada": 1,
+      "anomalias": [],
+      "sucesso": true
+    },
+    {
+      "valor_anual": 22847.77,
+      "imposto_obtido": 0.0,
+      "imposto_esperado": 0.0,
+      "aliquota_obtida": 0.0,
+      "aliquota_esperada": 0.0,
+      "faixa_esperada": 2,
+      "anomalias": [],
+      "sucesso": true
+    },
+    {
+      "valor_anual": 33919.8,
+      "imposto_obtido": 830.38,
+      "imposto_esperado": 830.38,
+      "aliquota_obtida": 2.4481,
+      "aliquota_esperada": 2.4481,
+      "faixa_esperada": 2,
+      "anomalias": [],
+      "sucesso": true
+    },
+    {
+      "valor_anual": 33919.81,
+      "imposto_obtido": 830.37,
+      "imposto_esperado": 830.37,
+      "aliquota_obtida": 2.448,
+      "aliquota_esperada": 2.448,
+      "faixa_esperada": 3,
+      "anomalias": [],
+      "sucesso": true
+    },
+    {
+      "valor_anual": 45012.6,
+      "imposto_obtido": 2494.29,
+      "imposto_esperado": 2494.29,
+      "aliquota_obtida": 5.5413,
+      "aliquota_esperada": 5.5413,
+      "faixa_esperada": 3,
+      "anomalias": [],
+      "sucesso": true
+    },
+    {
+      "valor_anual": 45012.61,
+      "imposto_obtido": 2494.28,
+      "imposto_esperado": 2494.28,
+      "aliquota_obtida": 5.5413,
+      "aliquota_esperada": 5.5413,
+      "faixa_esperada": 4,
+      "anomalias": [],
+      "sucesso": true
+    },
+    {
+      "valor_anual": 55976.16,
+      "imposto_obtido": 4961.08,
+      "imposto_esperado": 4961.08,
+      "aliquota_obtida": 8.8628,
+      "aliquota_esperada": 8.8628,
+      "faixa_esperada": 4,
+      "anomalias": [],
+      "sucesso": true
+    },
+    {
+      "valor_anual": 55976.17,
+      "imposto_obtido": 4961.13,
+      "imposto_esperado": 4961.13,
+      "aliquota_obtida": 8.8629,
+      "aliquota_esperada": 8.8629,
+      "faixa_esperada": 5,
+      "anomalias": [],
+      "sucesso": true
+    },
+    {
+      "valor_anual": 100000.0,
+      "imposto_obtido": 17067.68,
+      "imposto_esperado": 17067.68,
+      "aliquota_obtida": 17.0677,
+      "aliquota_esperada": 17.0677,
+      "faixa_esperada": 5,
+      "anomalias": [],
+      "sucesso": true
+    },
+    {
+      "valor_anual": 200000.0,
+      "imposto_obtido": 44567.68,
+      "imposto_esperado": 44567.68,
+      "aliquota_obtida": 22.2838,
+      "aliquota_esperada": 22.2838,
+      "faixa_esperada": 5,
+      "anomalias": [],
+      "sucesso": true
+    },
+    {
+      "valor_anual": 500000.0,
+      "imposto_obtido": 127067.68,
+      "imposto_esperado": 127067.68,
+      "aliquota_obtida": 25.4135,
+      "aliquota_esperada": 25.4135,
+      "faixa_esperada": 5,
+      "anomalias": [],
+      "sucesso": true
+    }
+  ]
+}

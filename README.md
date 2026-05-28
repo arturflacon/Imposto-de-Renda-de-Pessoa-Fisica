@@ -45,45 +45,81 @@ irpf-simulador-tests/
 
 ## 🚀 Instalação e Execução
 
-### 1. Pré-requisitos
+### Pré-requisitos
 
-- Python 3.10+
-- Google Chrome instalado
-- ChromeDriver (gerenciado automaticamente pelo `webdriver-manager`)
+- Python 3.9+
+- Google Chrome instalado e atualizado
+- ChromeDriver compatível (gerenciado automaticamente — veja abaixo)
 
-### 2. Instalar dependências
+---
+
+### Passo a passo (Windows)
+
+```bat
+REM 1. Instalar dependências
+pip install -r requirements.txt
+
+REM 2. Verificar o ambiente (resolve WinError 193 e outros problemas)
+python diagnostico.py
+
+REM 3. Executar testes de cálculo (sem Chrome — sempre funciona)
+pytest -k "not web"
+
+REM 4. Executar suite completa (requer Chrome)
+pytest
+```
+
+### Passo a passo (Linux / macOS)
 
 ```bash
 pip install -r requirements.txt
+python diagnostico.py
+pytest -k "not web"   # ou pytest para tudo
 ```
 
-### 3. Executar todos os testes
+---
+
+### Comandos úteis
 
 ```bash
-pytest
-# ou
-python run_tests.py
-```
-
-### 4. Executar apenas testes de cálculo (sem Selenium — mais rápido)
-
-```bash
-pytest -k "not web"
-```
-
-### 5. Executar análise standalone (sem navegador)
-
-```bash
-python run_tests.py --analise
-```
-
-### 6. Executar por categoria
-
-```bash
+pytest -k "not web"            # apenas cálculo (sem navegador)
 pytest -m valor_minimo         # testes de isenção
 pytest -m faixa_tributaria     # testes de limite de faixa
 pytest -m anomalia             # testes de detecção de anomalias
+python run_tests.py --analise  # relatório standalone (sem pytest)
 ```
+
+---
+
+### ❗ Solução: WinError 193 no Windows
+
+O erro `OSError: [WinError 193] %1 não é um aplicativo Win32 válido` ocorre quando
+o cache do `webdriver-manager` contém um ChromeDriver para Linux.
+
+**Solução em 2 passos:**
+
+```bat
+REM Passo 1 — Apagar o cache do webdriver-manager
+rmdir /s /q "%USERPROFILE%\.wdm"
+
+REM Passo 2 — Reinstalar e verificar
+pip install --upgrade selenium webdriver-manager
+python diagnostico.py
+```
+
+**Por que acontece?**  
+O Selenium 4.6+ inclui o *Selenium Manager* nativo, que detecta o SO
+corretamente e baixa o ChromeDriver `.exe` para Windows automaticamente.
+O `conftest.py` deste projeto tenta as três estratégias em sequência:
+
+```
+1. Selenium Manager (built-in) ← tenta primeiro
+2. ChromeDriver no PATH do sistema
+3. webdriver-manager (download automático)
+```
+
+Se o Chrome não estiver instalado, os testes web são automaticamente
+marcados como `SKIP` — os 41 testes de cálculo continuam funcionando.
 
 ---
 
